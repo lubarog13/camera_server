@@ -7,6 +7,11 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    app.upload_dir: '%kernel.project_dir%/public/uploads'
+    app.led_state_file: '%kernel.project_dir%/var/led_state'
+    app.api_token: '%env(CAMERA_API_TOKEN)%'
+    app.login: '%env(CAMERA_LOGIN)%'
+    app.password: '%env(CAMERA_PASSWORD)%'
 
 services:
     # default configuration for services in *this* file
@@ -19,5 +24,24 @@ services:
     App\:
         resource: '../src/'
 
-    # add more service definitions when explicit configuration is needed
-    # please note that last definitions always *replace* previous ones
+    App\Service\PhotoService:
+        arguments:
+            $uploadDir: '%app.upload_dir%'
+
+    App\Service\LedStateService:
+        arguments:
+            $stateFile: '%app.led_state_file%'
+
+    App\Service\TokenValidator:
+        arguments:
+            $apiToken: '%app.api_token%'
+
+    App\Controller\AuthController:
+        arguments:
+            $login: '%app.login%'
+            $password: '%app.password%'
+            $apiToken: '%app.api_token%'
+
+    App\Controller\GalleryController:
+        arguments:
+            $apiToken: '%app.api_token%'

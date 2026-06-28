@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>Camera Stream</title>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12.2.0/swiper-bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/swiper@12.2.0/swiper-bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <style>
+        .swiper-wrapper {
+            padding-bottom: 40px;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            top: calc(50% - 40px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-3">Последние фото с камеры</h1>
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                {% for photo in photos %}
+                    <div class="swiper-slide">
+                        <img style="width: 100%; height: auto; object-fit: cover;" src="{{ photo.url }}" alt="{{ photo.name }}">
+                        <div class="swiper-slide-caption"> Фото от {{ photo.date|date('d.m.Y H:i:s') }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+        {% if pageCount > 1 %}
+        <div class="container btn-pagination">
+            <div class="flex center">
+                {% for i in 1..pageCount %}
+                    <button class="button {{ page == i ? '' : 'pseudo' }}" onclick="getPhotos({{ i }})">{{ i }}</button>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        <div class="container">
+            <div class="flex mb-3 two four-1000 three-800">
+                <div style="align-self: center;">Состояние светильника:</div>
+                <div class="tabs two">
+                    <input id="tab-1" type="radio" name="tabgroupB">
+                    <label class="pseudo button toggle" for="tab-1">Вкл.</label>
+                    <input id="tab-2" type="radio" name="tabgroupB">
+                    <label class="pseudo button toggle" for="tab-2">Выкл.</label>
+                </div>
+            </div>
+            <div class="mb-3" id="last-update"><b>Последнее обновление данных:</b> {{ 'now'|date('d.m.Y H:i:s') }}</div>
+            <div class="mb-2" id="total-photos">
+                <b>Всего фото:</b> {{ totalPhotos }}
+            </div>
+            <div class="mb-2">
+                <button class="button warning" onclick="deleteOldestPhotos()">Очистить фото</button>
+            </div>
+            <script>
+                var swiper = new Swiper('.swiper', {
+                    slidesPerView: 1,
+                    spaceBetween: 10,
+                    breakpoints: {
+                        768: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 },
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                        dynamicBullets: true,
+                    },
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                });
+                let currentLedState = {{ ledOn ? 'true' : 'false' }};
+                let token = '{{ token|e('js') }}';
+            </script>
+            <script src="{{ asset('js/index.js') }}"></script>
+        </div>
+    </div>
+</body>
+</html>

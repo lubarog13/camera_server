@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SshConfigs">
+    <configs>
+      <sshConfig authType="PASSWORD" host="77.222.40.200" id="30f83d5b-70a7-4ef0-a224-de9807ea3a1a" port="22" nameFormat="DESCRIPTIVE" username="c14cd1oz9v" useOpenSSHConfig="true" />
+    </configs>
+  </component>
+</project>
