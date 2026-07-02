@@ -62,6 +62,8 @@ class PhotoService
     {
         $this->ensureUploadDir();
         $this->deleteOlderThan(86400);
+        // Change directory size limit to 500 MB (500 * 1024 * 1024 bytes)
+        $this->checkDirSize(500 * 1024 * 1024);
 
         if (!@getimagesize($file->getPathname())) {
             throw new \InvalidArgumentException('File is not an image.');
@@ -72,7 +74,7 @@ class PhotoService
         $file->move($this->uploadDir, $newFileName);
     }
 
-    public function deleteAllButTwoNewst(): void
+    public function deleteAllButNewest(int $count): void
     {
         $this->ensureUploadDir();
 
@@ -94,6 +96,20 @@ class PhotoService
             if (filemtime($path) < $threshold) {
                 $this->filesystem->remove($path);
             }
+        }
+    }
+
+
+    private function checkDirSize(int $size): void
+    {
+        $dirSize = 0;
+        $files = $this->scanPhotoFiles();
+        foreach ($files as $file) {
+            $dirSize += (int) filesize($this->uploadDir.'/'.$file);
+        }
+        usort($files, fn (string $a, string $b): int => filemtime($this->uploadDir.'/'.$b) <=> filemtime($this->uploadDir.'/'.$a));
+        if ($dirSize > $size) {
+            $this->deleteAllButNewest(10);
         }
     }
 

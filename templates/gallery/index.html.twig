@@ -60,6 +60,9 @@
             <div class="mb-2">
                 <button class="button warning" onclick="deleteOldestPhotos()">Очистить фото</button>
             </div>
+            <div class="mb-2">
+                <button class="button success" onclick="toggleServoState()">Дать лакомство</button>
+            </div>
             <script>
                 var swiper = new Swiper('.swiper', {
                     slidesPerView: 1,
@@ -79,6 +82,7 @@
                     },
                 });
                 let currentLedState = {{ ledOn ? 'true' : 'false' }};
+                let currentServoState = {{ servoState? 'true' : 'false' }};
                 let token = '{{ token|e('js') }}';
             </script>
             <script src="{{ asset('js/index.js') }}"></script>

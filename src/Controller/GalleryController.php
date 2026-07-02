@@ -41,6 +41,7 @@ class GalleryController extends AbstractController
             'pageCount' => $pageCount,
             'totalPhotos' => $totalPhotos,
             'ledOn' => $this->ledStateService->isOn(),
+            'servoState' => $this->ledStateService->getServoState(),
             'token' => $this->apiToken,
         ]);
     }

@@ -26,7 +26,7 @@ class LedStateController extends AbstractController
         }
 
         if ($request->isMethod('GET')) {
-            return new JsonResponse(['led_state' => $this->ledStateService->getState()]);
+            return new JsonResponse(['led_state' => $this->ledStateService->getState(), 'servo_state' => $this->ledStateService->getServoState()]);
         }
 
         if (!$request->request->has('led_state')) {
@@ -34,7 +34,11 @@ class LedStateController extends AbstractController
         }
 
         $state = $this->ledStateService->setState((string) $request->request->get('led_state'));
-
-        return new JsonResponse(['led_state' => $state]);
+        $response = ['led_state' => $state];
+        if ($request->request->has('servo_state')) {
+            $this->ledStateService->setServoState((string) $request->request->get('servo_state'));
+            $response['servo_state'] = $this->ledStateService->getServoState();
+        }
+        return new JsonResponse($response);
     }
 }

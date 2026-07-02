@@ -24,7 +24,7 @@ class DeleteController extends AbstractController
             return new Response('Unauthorized', Response::HTTP_UNAUTHORIZED);
         }
 
-        $this->photoService->deleteAllButTwoNewst();
+        $this->photoService->deleteAllButNewest(2);
 
         return new Response('Files deleted successfully');
     }

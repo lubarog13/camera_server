@@ -7,6 +7,7 @@ function deleteOldestPhotos() {
     }).then(response => {
         if (response.status === 200) {
             getPhotos();
+            document.querySelector('.btn-pagination').innerHTML = '';
         } else {
             console.error(response.statusText);
         }
@@ -45,6 +46,22 @@ function toggleLedState(state) {
         setCurrentLedState();
     });
 }
+function toggleServoState() {
+    const formData = new FormData();
+    formData.append('led_state', currentLedState ? 'true' : 'false');
+    formData.append('servo_state', currentServoState=='true' ? 'false' : 'true');
+    fetch('getledstate.php', {
+        headers: {
+            'Token': token
+        },
+        method: 'POST',
+        body: formData
+    }).then(response => response.json())
+    .then(data => {
+        currentServoState = data.servo_state;
+    });
+}
+
 function getPhotos(page = null) {
     const urlSearchParams = new URLSearchParams(window.location.search);
     let currentPage = 1;
