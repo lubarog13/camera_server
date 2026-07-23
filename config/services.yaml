@@ -10,6 +10,7 @@ parameters:
     app.upload_dir: '%kernel.project_dir%/public/uploads'
     app.led_state_file: '%kernel.project_dir%/var/led_state'
     app.servo_state_file: '%kernel.project_dir%/var/servo_state'
+    app.temperature_file: '%kernel.project_dir%/var/temperature'
     app.api_token: '%env(CAMERA_API_TOKEN)%'
     app.login: '%env(CAMERA_LOGIN)%'
     app.password: '%env(CAMERA_PASSWORD)%'
@@ -33,6 +34,7 @@ services:
         arguments:
             $stateFile: '%app.led_state_file%'
             $servoStateFile: '%app.servo_state_file%'
+            $temperatureFile: '%app.temperature_file%'
     App\Service\TokenValidator:
         arguments:
             $apiToken: '%app.api_token%'

@@ -33,11 +33,16 @@ class LedStateController extends AbstractController
             return new Response('Bad Request', Response::HTTP_BAD_REQUEST);
         }
 
-        $state = $this->ledStateService->setState((string) $request->request->get('led_state'));
+        $priority = (string) $request->request->get('priority', 'normal');
+        $state = $this->ledStateService->setState((string) $request->request->get('led_state'), $priority);
         $response = ['led_state' => $state];
         if ($request->request->has('servo_state')) {
             $this->ledStateService->setServoState((string) $request->request->get('servo_state'));
             $response['servo_state'] = $this->ledStateService->getServoState();
+        }
+        if ($request->request->has('temperature')) {
+            $this->ledStateService->setTemperature((float) $request->request->get('temperature'));
+            $response['temperature'] = $this->ledStateService->getTemperature();
         }
         return new JsonResponse($response);
     }

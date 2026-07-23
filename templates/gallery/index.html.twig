@@ -51,6 +51,8 @@
                     <label class="pseudo button toggle" for="tab-1">Вкл.</label>
                     <input id="tab-2" type="radio" name="tabgroupB">
                     <label class="pseudo button toggle" for="tab-2">Выкл.</label>
+                    <input id="tab-3" type="radio" name="tabgroupB">
+                    <label class="pseudo button toggle" for="tab-3">Сброс</label>
                 </div>
             </div>
             <div class="mb-3" id="last-update"><b>Последнее обновление данных:</b> {{ 'now'|date('d.m.Y H:i:s') }}</div>
@@ -59,6 +61,9 @@
             </div>
             <div class="mb-2">
                 <button class="button warning" onclick="deleteOldestPhotos()">Очистить фото</button>
+            </div>
+            <div class="mb-2">
+                <p><b>Текущая температура:</b> {{ temperature }} °C</p>
             </div>
             <div class="mb-2">
                 <button class="button success" onclick="toggleServoState()">Дать лакомство</button>

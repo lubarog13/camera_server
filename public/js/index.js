@@ -17,23 +17,29 @@ function deleteOldestPhotos() {
 function setLedToggle() {
     const tab1 = document.querySelector('label[for="tab-1"]');
     const tab2 = document.querySelector('label[for="tab-2"]');
+    const tab3 = document.querySelector('label[for="tab-3"]');
     tab1.addEventListener('click', () => {
         toggleLedState(true);
     });
     tab2.addEventListener('click', () => {
         toggleLedState(false);
     });
+    tab3.addEventListener('click', () => {
+        toggleLedState(false, true);
+    });
 }
 function setCurrentLedState() {
     const tab1 = document.getElementById('tab-1');
     const tab2 = document.getElementById('tab-2');
+    const tab3 = document.getElementById('tab-3');
     tab1.checked = currentLedState;
     tab2.checked = !currentLedState;
 }
-function toggleLedState(state) {
+function toggleLedState(state, reset = false) {
     currentLedState = state;
     const formData = new FormData();
     formData.append('led_state', state ? 'true' : 'false');
+    formData.append('priority', reset ? 'reset' : 'high');
     fetch('getledstate.php', {
         headers: {
             'Token': token

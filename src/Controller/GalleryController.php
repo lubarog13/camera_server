@@ -43,6 +43,7 @@ class GalleryController extends AbstractController
             'ledOn' => $this->ledStateService->isOn(),
             'servoState' => $this->ledStateService->getServoState(),
             'token' => $this->apiToken,
+            'temperature' => $this->ledStateService->getTemperature(),
         ]);
     }
 }
